@@ -12,6 +12,7 @@ const http = require("http");
 const url = require("url");
 const fs = require("fs");
 const replaceTemplate = require("./modules/replaceTemplate");
+const slugify = require("slugify");
 
 // Read and parse data once at startup (cached in memory).
 // Using synchronous read here keeps startup logic simple and avoids repeated
@@ -34,6 +35,9 @@ const tempProduct = fs.readFileSync(
   `${__dirname}/templates/product.html`,
   "utf-8",
 );
+
+const slugs = dataObj.map((el) => slugify(el.productName, { lower: true }));
+console.log(slugs);
 
 // Create the HTTP server. The callback handles every incoming request.
 const server = http.createServer((req, res) => {
