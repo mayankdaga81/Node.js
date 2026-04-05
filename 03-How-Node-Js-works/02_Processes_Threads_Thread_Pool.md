@@ -69,18 +69,7 @@ Handles heavy tasks:
 
 ## 🔄 5. Execution Flow
 
-User Request
-↓
-Event Loop receives task
-↓
-If heavy → send to thread pool
-If light → execute directly
-↓
-Thread pool completes task
-↓
-Callback added to queue
-↓
-Event loop executes callback
+Refer to this image(https://docs.google.com/document/d/1obbcpQ7vR4Cabh00ESb03uPAtmzqV9ojYhhYAhKSR0A/edit?tab=t.cmb51edr5lgj)
 
 ---
 
